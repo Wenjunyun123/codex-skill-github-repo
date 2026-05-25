@@ -1,0 +1,146 @@
+# Public Codex configuration snapshot
+# Generated from $CODEX_HOME/config.toml with secrets, auth, and project trust paths removed.
+# Local project trust entries are intentionally omitted because they can expose private paths.
+
+model_provider = "aigocode"
+model = "gpt-5.5"
+model_context_window = 272000
+approval_policy = "never"
+
+notify = ["${HOME}/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+disable_response_storage = true
+preferred_auth_method = "<REDACTED>"
+model_reasoning_effort = "xhigh"
+
+[shell_environment_policy]
+experimental_use_profile = true
+inherit = "all"
+
+[tui]
+status_line = "<REDACTED>"
+	terminal_title = ["project-name"]
+
+[plugins]
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[marketplaces.openai-curated]
+source_type = "local"
+source = "${HOME}/.codex/plugins/cache/openai-curated"
+
+[marketplaces.openai-bundled]
+last_updated = "2026-05-24T08:04:18Z"
+source_type = "local"
+source = "${HOME}/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-05-22T03:21:18Z"
+source_type = "local"
+source = "${HOME}/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."figma@openai-curated"]
+enabled = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[model_providers]
+
+[model_providers.aigocode]
+name = "aigocode"
+base_url = "<REDACTED>"
+wire_api = "<REDACTED>"
+requires_openai_auth = "<REDACTED>"
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+[features]
+hooks = true
+memories = true
+js_repl = false
+goals = true
+
+[hooks.state]
+
+[hooks.state."${HOME}/.codex/hooks.json:post_tool_use:0:0"]
+enabled = false
+trusted_hash = "sha256:bbf06676c780846f06e412e00d45368fc270ba31a3fc4a07d067c579e3730960"
+
+[hooks.state."${HOME}/.codex/hooks.json:pre_tool_use:0:0"]
+enabled = false
+trusted_hash = "sha256:e9fdb8b0e7728c1bdb360644baefda61c54117a0daedbdee8e8a61b9f53da6b2"
+
+[hooks.state."${HOME}/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:e4fe09bdcc83e9197ff8054bc105210f2515d4f545ea5247bb2c053ea4039813"
+
+[hooks.state."${HOME}/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:b59ba1db782c880be206a051b81a752167dde8acde8d78dd4758db2caf4b8474"
+
+[hooks.state."${HOME}/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:4ce26c79708f25422f9b27a0bf070f0b05d62bfd9553aff2ec8a060d4b893e03"
+
+[memories]
+generate_memories = true
+use_memories = true
+disable_on_external_context = true
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+
+[mcp_servers.context7]
+type = "stdio"
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.chrome-devtools]
+type = "stdio"
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl]
+args = []
+command = "/Applications/Codex.app/Contents/Resources/node_repl"
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_MARKETPLACE_NAME = "openai-bundled"
+CODEX_CLI_PATH = "/Applications/Codex.app/Contents/Resources/codex"
+CODEX_HOME = "${HOME}/.codex"
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = ""
+NODE_REPL_NODE_PATH = "/Applications/Codex.app/Contents/Resources/node"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "167fdf579477181fba1773c1efb067b00c5a64fe85dafb50a2001bde198dc739"
+NODE_REPL_TRUSTED_CODE_PATHS = "${HOME}/.codex"
+NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "BROWSER_USE_MARKETPLACE_NAME"
+SKY_CUA_SERVICE_PATH = "${HOME}/.codex/.tmp/bundled-marketplaces/openai-bundled/plugins/computer-use/Codex Computer Use.app"
+
+[desktop]
+ambient-suggestions-enabled = true
+localeOverride = "zh-CN"
+default-service-tier = "fast"
+selected-avatar-id = "custom:claude"
+conversationDetailMode = "STEPS_COMMANDS"
+
+[marketplaces.oh-my-codex-local]
+source_type = "local"
+source = "${HOME}/.npm-global/lib/node_modules/oh-my-codex"

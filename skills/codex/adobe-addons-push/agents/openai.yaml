@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adobe Add-ons Push"
+  short_description: "Safe push and PR flow for add-ons"
+  default_prompt: "Use $adobe-addons-push to push this Adobe add-on change safely, open or update the PR, and refresh adobe-addons-management after main changes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adobe Credits Flow"
+  short_description: "Audit and repair Adobe add-on credits, payment return, and usage deduction"
+  default_prompt: "Use $adobe-add-on-credits-flow to audit or repair this Adobe add-on's credits module: zero-credit preservation, successful-use deduction, payment-return refresh, purchase-delta balance updates, and stale remote status handling."

@@ -1,0 +1,42 @@
+.DS_Store
+.omx/
+
+# Codex private state and runtime data
+auth.json
+auth*.bak
+state_*.sqlite*
+goals_*.sqlite*
+logs_*.sqlite*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.jsonl
+session_index.jsonl*
+history.jsonl
+sessions/
+archived_sessions/
+log/
+logs/
+cache/
+.tmp/
+tmp/
+node_repl/
+generated_images/
+shell_snapshots/
+ambient-suggestions/
+automations/
+memories/
+installation_id
+.codex-global-state.json*
+
+# Dependency/build outputs copied from skill packages
+node_modules/
+__pycache__/
+.venv/
+dist/*.map
+
+# Large local binaries are intentionally not mirrored.
+skills/**/browse/dist/browse
+skills/**/browse/dist/find-browse
+skills/**/bin/gstack-global-discover

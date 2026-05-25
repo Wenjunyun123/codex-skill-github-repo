@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adobe Template V2 Migration"
+  short_description: "Migrate Adobe add-ons to template-v2 conventions"
+  default_prompt: "Use $migrate-adobe-app-to-template-v2 to migrate this Adobe Express add-on to template-v2: appRequest context, platform=adobe_addon, Feishu reporting, ErrorAlert, and sandbox fixes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adobe Login Loop Fix"
+  short_description: "Repair Adobe add-on login/status request loops"
+  default_prompt: "Use $adobe-add-on-login-loop-fix to audit this Adobe add-on for repeated canvaid-login/status requests, callback dependency loops, pollUserStatus full-login paths, and device-id fallback issues."

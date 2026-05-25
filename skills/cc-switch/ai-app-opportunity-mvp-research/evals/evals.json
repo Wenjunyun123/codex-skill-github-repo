@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai-app-opportunity-mvp-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "老板给了我三个词：AI headshot、LinkedIn headshot、resume photo。我有 Sensor Tower 截图：GIO iOS 90K 下载 500K 美元收入，Android 100K 下载 200K 美元收入；Dr. Headshot iOS <5K 下载 7K 美元收入。点点里 LinkedIn headshot 流行度 45，结果数 68。帮我判断这个方向能不能做 MVP。",
+      "expected_output": "Should produce Conditional Go or Go with evidence, mention Sensor Tower revenue validation, small vertical proof, Diandian as auxiliary, missing keyword coverage/review/paywall data, and no more than five V1 features if recommending MVP.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我在 Google Trends 和 Semrush 看到 AI tattoo generator 增长很快，几个网站流量也不错，但还没有 App Store、Google Play、Sensor Tower 数据。你觉得可以直接做 App 吗？",
+      "expected_output": "Should not recommend direct development. Should classify as trend discovery only, require app store and Sensor Tower validation, likely Observe or Conditional validation-next-step conclusion.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这里有点点数据：invoice generator 流行度 45 结果数 23，PDF Scanner 流行度 54 结果数 232，AI Resume Builder 流行度 28 结果数 232。没有 Sensor Tower 收入截图。请帮我排序哪些词先查。",
+      "expected_output": "Should triage rather than make MVP decision, prioritize further validation based on popularity/result count, state Sensor Tower revenue is missing, and output next actions.",
+      "files": []
+    }
+  ]
+}

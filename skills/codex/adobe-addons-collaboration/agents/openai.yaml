@@ -1,0 +1,7 @@
+interface:
+  display_name: "Adobe Add-ons Collaboration"
+  short_description: "Shared Git workflow for Adobe add-ons"
+  default_prompt: "Use $adobe-addons-collaboration to start this Adobe add-on change from latest main and follow the team PR workflow."
+
+policy:
+  allow_implicit_invocation: true

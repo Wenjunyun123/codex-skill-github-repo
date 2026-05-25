@@ -1,0 +1,6 @@
+interface:
+  display_name: "Adobe Add-on Request Params"
+  short_description: "Repair Adobe public API parameter injection"
+  default_prompt: "Use $adobe-add-on-request-params to audit and repair public request parameters for this Adobe add-on."
+policy:
+  allow_implicit_invocation: true
