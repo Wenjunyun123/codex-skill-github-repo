@@ -46,6 +46,16 @@ copy_skill_tree "$HOME/.cc-switch/skills" "$ROOT/skills/cc-switch"
 copy_skill_tree "$HOME/.agents/skills" "$ROOT/skills/agents"
 copy_skill_tree "$CODEX_HOME/skills" "$ROOT/skills/codex"
 
+find "$ROOT/skills" -type f -size -2048 -print0 | while IFS= read -r -d '' file; do
+  perl -0pi -e 's#base64:[A-Za-z0-9+/=]{20,}#base64:<REDACTED_PUBLIC_SNAPSHOT>#g' "$file"
+done
+
+if [[ -d "$ROOT/skills/agents/lark-slides/assets/templates" ]]; then
+  find "$ROOT/skills/agents/lark-slides/assets/templates" -type f -name '*.xml' -print0 | while IFS= read -r -d '' file; do
+    perl -pi -e 's/[ \t]+$//' "$file"
+  done
+fi
+
 if [[ -f "$CODEX_HOME/AGENTS.md" ]]; then
   cp "$CODEX_HOME/AGENTS.md" "$ROOT/AGENTS.md"
   cp "$CODEX_HOME/AGENTS.md" "$ROOT/codex/AGENTS.md"

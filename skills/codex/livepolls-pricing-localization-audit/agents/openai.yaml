@@ -1,0 +1,4 @@
+interface:
+  display_name: "LivePolls Pricing Localization Audit"
+  short_description: "生成 LivePolls 订阅页多语言审校与修复 HTML"
+  default_prompt: "按标准订阅页检查 LivePolls 产品 pricing 页多语言文案、语言包缺失、FAQ 与权益表达，并输出给修改人员使用的 handoff.html。"

@@ -56,7 +56,7 @@ Keep the app's existing `appName` / `productName` / `appId` / `baseUrl` / `freeT
 "report.imgkits.com",
 ```
 
-`reporting.authToken` — use the canonical token `<REDACTED_BASE64_TOKEN>` (the user has confirmed this lives in the frontend bundle for now; do not invent your own; **same as Canva端**).
+`reporting.authToken` — use the canonical token `base64:<REDACTED_PUBLIC_SNAPSHOT>` (the user has confirmed this lives in the frontend bundle for now; do not invent your own; **same as Canva端**).
 
 ### `src/manifest.json` — audit, don't overwrite
 

@@ -17,7 +17,7 @@ This skill owns repo collaboration setup and branch safety. After the repo is id
 - `adobe-add-on-request-params` for public request params, request context, wrappers, ownHosts, Accept-Language, and CSV `传参数` work.
 - `adobe-add-on-login-loop-fix` for repeated login/status calls, unstable callbacks, and status refresh loops.
 - `adobe-add-on-credits-flow` for generic credits lifecycle, payment-return refresh, balance drift, cache, and successful-use deduction.
-- `subscription-credits-guardrails` for subscription monthly quota, subscribed footer totals, upgrade return, and monthly-then-purchased deduction.
+- `subscription-credits-guardrails` for cancelled-but-not-expired subscriptions, subscription monthly quota, subscribed footer totals, upgrade return, and monthly-then-purchased deduction.
 - `adobe-addons-push` when the local work is ready to commit, open a PR, merge with approval, or refresh management status.
 
 Keep this skill independent: it should not replace specialized repair rules, and specialized repair skills should not replace these Git/GitHub guardrails.

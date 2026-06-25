@@ -1,6 +1,6 @@
 # Public Codex Skill Snapshot Inventory
 
-- Generated at: 2026-05-25T14:08:38Z
+- Generated at: 2026-06-25T09:04:06Z
 - Source: $HOME/.cc-switch/skills -> skills/cc-switch
 - Source: $HOME/.agents/skills -> skills/agents
 - Source: $CODEX_HOME/skills -> skills/codex
@@ -9,6 +9,6 @@
 
 ## Counts
 
-- skills/cc-switch: 826 files, 254 directories
-- skills/agents: 362 files, 52 directories
-- skills/codex: 184 files, 79 directories
+- skills/cc-switch: 912 files, 291 directories
+- skills/agents: 411 files, 64 directories
+- skills/codex: 396 files, 193 directories

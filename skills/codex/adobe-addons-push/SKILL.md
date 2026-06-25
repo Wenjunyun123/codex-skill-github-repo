@@ -18,7 +18,7 @@ This skill owns push, PR, merge, package-artifact safety, and management sync. I
 - `adobe-add-on-request-params` for public-parameter fixes that need PR and optional CSV/status follow-up.
 - `adobe-add-on-login-loop-fix` for login/status-loop fixes that need network evidence summarized in the PR.
 - `adobe-add-on-credits-flow` for credits/payment-return fixes that need build/package verification and clear risk notes.
-- `subscription-credits-guardrails` for subscription quota fixes that need regression scenarios recorded before merge.
+- `subscription-credits-guardrails` for subscription quota fixes, including cancelled-but-not-expired subscription regressions, that need scenarios recorded before merge.
 
 Keep this skill independent: it should not decide the code repair strategy, and repair skills should not skip these push-time safeguards.
 

@@ -242,6 +242,7 @@ The footer should be a pure view of provider state.
 
 - Free users: show current remaining credits from provider state, for example `Use 1 of {credits}`.
 - Subscribed users: show monthly usage and limit from normalized billing state.
+- For subscribed footer quota messaging, defer to `subscription-credits-guardrails`: do not always combine monthly quota and pay-as-you-go credits into one footer total. Show pay-as-you-go only after monthly quota is exhausted, or as an extra line for unlimited subscriptions.
 - Canceled-but-active subscription states should be handled separately from free and active subscription states.
 - Keep `freeLimit >= freeCount` for free-plan display when remote paid credits increase the count.
 

@@ -38,10 +38,13 @@ This guardrail owns:
    - After the user returns from pricing/payment, refresh status automatically.
    - Update `subscription.free_cnt`, `profile.usage_limits`, JWT/passport status, and any derived footer values.
 
-2. Footer shows total usable credits for subscribed users
-   - For subscribed users, footer usage count is:
-     - monthly subscription remaining quota
-     - plus purchased/free credits in `subscription.free_cnt`
+2. Footer follows the quota messaging state machine
+   - Do not present subscribed monthly quota and purchased/free credits as one always-combined footer total.
+   - For subscribed users whose monthly quota still has remaining balance, footer shows only monthly subscription remaining quota for the current period.
+   - Purchased/free credits in `subscription.free_cnt` are displayed as pay-as-you-go only after monthly quota is exhausted, except unlimited subscribers may show it as an extra available balance.
+   - When a user buys/upgrades to a subscription while already holding credits, the post-upgrade usable total must be the subscription monthly quota remaining plus that pre-existing purchased/free balance. Example: 20 existing credits + 100 monthly quota = 120 usable credits before any new usage.
+   - A status refresh after subscription must not overwrite a trusted existing purchased/free balance with `0`, `null`, an omitted field, or the monthly quota value. Preserve the trusted balance unless a product-specific status payload proves a real changed purchased/free balance.
+   - Any local-deduction preservation branch must preserve/compare the full subscribed total, not only `purchasedCredits`. A branch named like `preserveDisplayedCredits` should use `remoteMonthlyRemaining + remotePurchasedCredits` when clamping against the previous displayed total.
    - Formula:
      ```ts
      totalUsable = monthlyRemaining + purchasedCredits;
@@ -50,15 +53,38 @@ This guardrail owns:
        : Math.max(0, monthly_usage_limit - monthly_usage_cnt);
      ```
    - If monthly quota is unlimited (`monthly_usage_limit === -1`), treat the footer limit as unlimited/null per project UI convention.
+   - Footer messaging should follow the quota state, not only the total number:
+     - Free with balance: show remaining free balance and an upgrade CTA.
+     - Free with no balance: show trial exhausted and an upgrade CTA.
+     - Subscriber with monthly remaining: show the monthly remaining balance for this period.
+     - Subscriber with monthly exhausted and pay-as-you-go credits: show `You have reached your monthly usage limit for the current subscription period.` and separately show `Now using your pay-as-you-go balance: {balance} remaining.`
+     - Subscriber with monthly exhausted and no pay-as-you-go credits: show the monthly-exhausted title and a reset/purchase pay-as-you-go CTA.
+     - Subscription plan/manage text should be its own line below the quota message.
+   - Current standard copy for subscribed monthly-exhausted footer states:
+     - With pay-as-you-go balance:
+       - `You have reached your monthly usage limit for the current subscription period.`
+       - `Now using your pay-as-you-go balance: {payAsYouGo} {unitLabel} remaining.`
+       - `You're on the {appName} {planName} plan.`
+       - `Manage subscription`
+     - Without pay-as-you-go balance:
+       - `You have reached your monthly usage limit for the current subscription period.`
+       - `Refreshes on {resetDate} or purchase pay-as-you-go.`
+       - `You're on the {appName} {planName} plan.`
+       - `Manage subscription`
+   - Use project-specific units in the pay-as-you-go line, for example `puzzles`, `mazes`, or `times`.
+   - `purchase pay-as-you-go` and `Manage subscription` should be actionable links when the host/runtime supports opening the relevant pricing/subscription URL.
 
 3. Recognize subscribed users reliably
    - Do not rely only on `subscription.is_subscribed === true`.
+   - Active subscription periods take priority over `subscription.is_subscribed === false`.
    - Treat a user as subscribed if any of these are true:
-     - `subscription.is_subscribed === true`
      - `subscription.detail` exists and `detail.ends_at` is empty/null
      - `subscription.detail.ends_at` exists and is in the future
      - `team_subscription.detail` exists
-   - If `subscription.is_subscribed === false`, treat it as not subscribed unless the backend contract changes.
+     - `subscription.is_subscribed === true`, when no expired/inactive detail says otherwise
+   - If `subscription.is_subscribed === false` but `subscription.detail.ends_at` is in the future, treat the user as subscribed until `ends_at`.
+   - `subscription.is_subscribed === false` should only mean not subscribed when there is no active `subscription.detail` period, or `detail.ends_at` is already expired.
+   - `subscription.detail.cancelled === true` means renewal was cancelled; it must not remove subscription rights before `detail.ends_at`.
 
 4. Allow purchased credits after subscription quota is used
    - A subscribed user with exhausted monthly quota must still be allowed if they have purchased/free credits.
@@ -83,7 +109,9 @@ This guardrail owns:
 
 - `monthlyRemaining`: subscription quota still available in the current billing cycle.
 - `purchasedCredits`: the normalized usable purchased/free credit balance. In many projects this comes from `subscription.free_cnt` or from `profile.usage_limits.free_limit` when `free_cnt` is null or missing, but only after applying the credits-flow rules for zero preservation, cache precedence, and raw-field fallback.
-- `totalUsable`: amount used for pre-generation permission checks and subscribed footer display.
+- On subscription-upgrade refresh, `purchasedCredits` must include the user's pre-upgrade purchased/free balance unless the backend returns a trusted purchased/free balance field that explicitly changes it. Never derive `purchasedCredits` from the monthly quota itself.
+- `totalUsable`: amount used for pre-generation permission checks and deduction eligibility. Do not automatically use this combined value as the subscribed footer display.
+- Fallback symbols are project-specific. If a reference project uses `DEFAULT_FREE_TIMES = appConfig.freeTimes`, do not paste `DEFAULT_FREE_TIMES` into a Provider that uses a `freeTimes` prop unless you also add a local definition that matches the target project. Prefer reusing the target file's existing fallback variable.
 
 Example helpers:
 
@@ -144,15 +172,20 @@ Recommended protections:
 
 ## Regression checklist
 
+- `npm run lint:types` passes before `npm run build`; build-only checks are not enough when webpack transpiles TypeScript without type checking.
+- Any use of `DEFAULT_FREE_TIMES` has a same-file definition or verified import, and any use of `appConfig` has a same-file definition or verified import.
 - Free user with credits can generate and credits decrease.
 - Free user without credits is blocked with `no_credits`.
 - Subscribed user with monthly quota can generate and `monthly_usage_cnt` increases.
 - Subscribed user with exhausted monthly quota but purchased credits can still generate.
 - In the exhausted-monthly-quota case, purchased credits decrease after successful generation.
 - Subscribed user with no monthly quota and no purchased credits is blocked.
-- Footer shows subscribed total usable quota as monthly remaining + purchased credits.
+- Cancelled subscription with future `ends_at` is treated as subscribed until `ends_at`.
+- Cancelled subscription with expired `ends_at` is treated as not subscribed unless another active subscription source exists.
+- Footer follows quota state messaging: monthly remaining only before monthly exhaustion; pay-as-you-go shown only after monthly exhaustion or as extra balance for unlimited subscriptions.
 - Buying credits updates footer/status after returning to the add-on without manual refresh.
 - Buying a subscription updates subscribed state after returning to the add-on without manual refresh.
+- Buying a subscription with existing credits keeps those credits and adds the monthly quota on top.
 - Network panel does not show repeated `canvaid-login` loops.
 - Network panel does not show endless `/status` polling while idle.
 - Payment-return polling stops after success or timeout.
@@ -187,3 +220,10 @@ The headshot fix follows these rules in:
 - `adobe-ai-headshot/src/components/footer/pay_link.tsx`
 
 Use it as the current Adobe reference when porting fixes to other add-ons.
+
+## Cancellation semantics notes
+
+- `subscription.detail.cancelled === true` means auto-renewal was cancelled, not that the current subscription period ended.
+- A future `subscription.detail.ends_at` must keep the user subscribed even when `subscription.is_subscribed === false`.
+- Only treat the user as unsubscribed after `detail.ends_at` has passed, unless another active source such as `team_subscription.detail` exists.
+- Always test the cancelled-but-not-expired state with monthly quota remaining, monthly quota exhausted plus purchased credits, and no quota/credits left.

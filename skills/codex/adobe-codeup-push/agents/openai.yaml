@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adobe Codeup Push"
+  short_description: "Push verified Adobe syncs to Codeup"
+  default_prompt: "Use this skill to commit verified Adobe add-on local sync changes in the Codeup monorepo, create or update a Codeup merge request, choose self-merge or review based on risk, and preserve a handoff-first history without touching GitHub push workflows."

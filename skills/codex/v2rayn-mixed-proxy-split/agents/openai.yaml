@@ -1,0 +1,3 @@
+display_name: v2rayN Mixed Proxy Split
+short_description: Audit and build v2rayN smart split routing across direct, ordinary proxy, and high-risk residential exits.
+default_prompt: "Audit my v2rayN setup and create a verified smart split routing plan for domestic direct, ordinary overseas proxy, and high-risk residential traffic."

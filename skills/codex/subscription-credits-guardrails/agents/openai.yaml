@@ -1,4 +1,4 @@
 interface:
   display_name: "Subscription Credits Guardrails"
   short_description: "Adobe add-on subscription/credits guardrails"
-  default_prompt: "Use $subscription-credits-guardrails to verify or update Adobe add-on subscription and credits logic without regressing refresh, quota, polling, or deduction behavior."
+  default_prompt: "Use $subscription-credits-guardrails to verify or update Adobe add-on subscription/quota overlay logic, including cancelled-but-not-expired subscriptions, subscribed footer totals, and monthly-first deduction."

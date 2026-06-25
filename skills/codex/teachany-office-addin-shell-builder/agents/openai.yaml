@@ -1,0 +1,4 @@
+interface:
+  display_name: "TeachAny Office Add-in Shell Builder"
+  short_description: "Generate Microsoft Office add-in shells for TeachAny tools."
+  default_prompt: "Use $teachany-office-addin-shell-builder to generate Word, Excel, and PowerPoint Office add-in manifests for these TeachAny tool URLs."

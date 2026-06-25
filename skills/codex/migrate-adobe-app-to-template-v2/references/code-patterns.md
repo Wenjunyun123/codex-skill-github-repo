@@ -244,7 +244,7 @@ If the legacy code passed a successful info/warn alert through MyAlert, **don't*
 **Before**:
 ```ts
 export const DEFAULT_FEISHU_REPORT_AUTH_TOKEN =
-  "<REDACTED_BASE64_TOKEN>";
+  "base64:<REDACTED_PUBLIC_SNAPSHOT>";
 ```
 
 **After**:

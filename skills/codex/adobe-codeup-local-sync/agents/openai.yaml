@@ -1,0 +1,7 @@
+interface:
+  display_name: "Adobe Codeup Sync"
+  short_description: "Verify and sync Adobe add-ons locally"
+  default_prompt: "Use $adobe-codeup-local-sync to verify a local GitHub Adobe add-on repo, sync it into the local Codeup adobe monorepo without deleting target-only files, rerun target checks, clean artifacts, and report evidence without committing or pushing."
+
+policy:
+  allow_implicit_invocation: true

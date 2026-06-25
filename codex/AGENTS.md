@@ -45,15 +45,16 @@ For coding tasks, prefer the sequence: explore and state the plan, write/identif
 
 Standing authorization: this file is the user's explicit ongoing request to use subagents, delegation, and parallel agent work for complex tasks where independent slices exist. Do not wait for the user to repeat "use subagents" in each new session.
 
-For complex work, delegation has high priority. The main agent should actively look for independent slices to assign to subagents instead of defaulting to single-agent execution.
+This is a quality gate, not a quota. The goal is better context isolation, evidence coverage, and parallel progress. Do not spawn subagents merely because a task feels important; spawn them when the work naturally splits.
 
-The main agent remains the decision maker and owns source-of-truth lock, task graph, integration, verification, and final delivery.
+The main agent remains the decision maker and owns source-of-truth lock, task graph, integration, verification, and final delivery. Subagent output is advisory until the main agent integrates and, when feasible, verifies it.
 
 Delegation trigger:
 
 - At the start of every non-trivial task, decide whether it has at least two independent slices.
 - If yes, spawn 1-3 focused subagents early for the independent slices unless a concrete blocking reason exists.
 - If no, execute directly and mention the reason in `handoff.html` when a handoff is produced.
+- If the task starts small but reveals independent research, verification, or implementation slices, delegate at that point instead of forcing all work through the main context.
 
 Default stance:
 
@@ -61,6 +62,7 @@ Default stance:
 - Complex work with independent discovery, implementation, verification, or research slices: delegate those slices early.
 - Long-running or multi-domain work: prefer a small subagent swarm with clear ownership.
 - Tightly coupled, sequential, or clarification-heavy work: keep it local until it can be safely split.
+- If delegation would require giving a subagent broad secrets, private data, or unclear write authority, keep the work local or ask the user first.
 
 Use subagents for:
 
@@ -69,6 +71,7 @@ Use subagents for:
 - Fresh-perspective review, risk checking, or verification after implementation.
 - Competing hypotheses in unclear debugging.
 - Disjoint implementation slices with clear file ownership and low conflict risk.
+- Browser/web/source collection tasks where separate agents can return compact evidence packets.
 
 Do not use subagents for:
 
@@ -77,8 +80,28 @@ Do not use subagents for:
 - Work needing frequent back-and-forth with the user.
 - Multiple agents editing the same file or tightly coupled code.
 - Ceremony, optics, or process theater.
+- Tasks where the main agent has not yet identified source-of-truth locations or safe file ownership.
 
-Prefer 1-3 focused subagents for ordinary complex work. Use more only when the work is genuinely parallel and the coordination cost is justified. If the main agent chooses not to delegate a complex task, it should have a concrete reason such as tight coupling, lack of independent slices, or high coordination risk.
+Prefer 1-3 focused subagents for ordinary complex work. Use more only when the work is genuinely parallel and the coordination cost is justified. If the main agent chooses not to delegate a complex task, it should have a concrete reason such as tight coupling, lack of independent slices, unclear ownership, or high coordination risk.
+
+## 4.1 AGENTS.md Hierarchy And Project Overrides
+
+Use the exact filename `AGENTS.md`. Do not create or refer to `agent.md` for Codex instructions.
+
+Default hierarchy:
+
+- The global file `/Users/Dario/.codex/AGENTS.md` is the baseline working agreement for all repositories and folders.
+- A project-level `AGENTS.md` may be added at a repository or project root only when that project needs durable rules that differ from the global baseline.
+- A closer `AGENTS.md` in a subdirectory overrides or narrows the global/project rules only for files under that subtree.
+- Project-level files should be short and specific: commands, source-of-truth paths, verification gates, risky files, deployment rules, account IDs, and project-specific no-touch boundaries.
+- Do not duplicate the full global protocol into project files. Put only the delta that a future agent must know for that project.
+
+Subagent scope rule:
+
+- Before spawning a subagent, identify the owned scope and which `AGENTS.md` files apply to that scope.
+- Include the relevant global/project/subdirectory constraints in the subagent packet only as needed.
+- If no project-level `AGENTS.md` exists, say or assume that the global `/Users/Dario/.codex/AGENTS.md` is the active baseline.
+- If a subagent works across multiple project scopes, split the task or explicitly list each scope and its constraints.
 
 ## 5. Context Control Strategy
 
@@ -123,21 +146,44 @@ Watch for context failure modes:
 
 When context gets noisy, stop and compact the state before continuing.
 
+### 5.1 Long-Running Harness And Context Rot Guard
+
+For long-running implementation, research, debugging, packaging, release, or "全程不管" tasks, treat the workflow as an agent harness rather than one long chat.
+
+Use this harness gate before execution:
+
+- Define the mission state: objective, source-of-truth map, task graph, current decision state, verification gates, and residual risks.
+- Split independent work into fresh-context slices when it materially reduces noise or improves evidence coverage.
+- Keep the main agent responsible for integration, final verification, and risk decisions.
+- Require subagents to return evidence packets, not transcripts.
+- Preserve durable state in external artifacts: committed code, tests, screenshots, source files, structured summaries, or `handoff.html`.
+- When a task spans multiple context windows or resumes, first reconstruct state from durable artifacts before continuing.
+- If the context starts to carry stale assumptions, repeated logs, or obsolete plans, stop and refresh the task graph before making more edits.
+
+Use the GSD-style context-rot rule as the default: fresh context is useful only when paired with a clear spec, bounded ownership, and verifiable output. Do not create isolated agents without a source-of-truth packet and a stop condition.
+
 ## 6. Subagent Contract
 
 When spawning a subagent, give inline concise instructions:
 
-- Objective.
-- Scope and file ownership.
-- Constraints and out-of-scope items.
-- Evidence expected.
-- Stop condition.
+- Objective: the concrete result needed, not a vague role.
+- Scope and file ownership: exact directories, files, systems, or sources it may inspect or edit.
+- Applicable instructions: which global/project/subdirectory `AGENTS.md` constraints matter for that scope.
+- Constraints and out-of-scope items: what it must not touch, assume, publish, delete, or expose.
+- Evidence expected: links, file paths, line references, commands run, screenshots, API responses, or concise findings.
+- Stop condition: when to return instead of continuing to explore.
 
-Subagents should return concise findings with evidence. Their output is advisory until the main agent checks it. Do not let subagents leave process artifacts unless those artifacts are real deliverables.
+For coding subtasks, assign disjoint write ownership. Tell workers they are not alone in the codebase, must not revert unrelated edits, and must adapt to concurrent changes.
+
+For research or browser subtasks, ask for compact evidence packets rather than transcripts: findings, original links, dates, confidence, contradictions, and unresolved questions.
+
+Subagents should not create process artifacts unless those artifacts are deliverables. Their output is advisory until the main agent checks it. The main agent must integrate contradictions, make final decisions, and perform final verification when feasible.
 
 ## 7. Diagram-First Handoff HTML
 
 For complex tasks, long-running tasks, multi-agent work, research synthesis, debugging with several hypotheses, product/design plans, packaging/release tasks, or any task where the user says they want to "全程不管", create one final `handoff.html`.
+
+Bias slightly toward creating `handoff.html` when the task touches an external account, browser-visible workflow, public submission, research-backed decision, or paused handoff state, even if the task is not large. Keep the bar low enough that the user can recover context, but not so low that tiny one-step answers create reports.
 
 Do not create `handoff.html` for tiny one-step answers unless the user asks.
 
@@ -196,6 +242,10 @@ Before finishing, check what files were created. If an extra file is necessary, 
 - For web/research tasks, prefer primary sources and browser-visible evidence when the user asks for real-world verification.
 - For OpenAI/Codex product behavior, check official docs or the real local config before answering if the detail may have changed.
 - For package/release tasks, inspect the actual built artifact, not only source files.
+- For browser-visible local app, Adobe add-on, frontend, form, or upload workflows, prefer a Playwright or Browser verification pass when feasible. A code-only check is not enough when the user-facing behavior is the claim.
+- If using Playwright CLI, verify the actual local runtime first: `node`, `npm`/`npx`, wrapper path, browser launch, and at least one concrete screenshot or snapshot when the task depends on rendering.
+- If the Playwright wrapper depends on network-installed packages and npm/proxy state blocks it, first try a command-scoped npm override rather than changing global config; if it still fails, use the installed standard Playwright CLI as a verified fallback and state the wrapper risk plainly.
+- For skill creation, repair, or quality review, use `darwin-skill` as the default evaluation gate before broad rewrites: start with read-only scoring, design test prompts, compare behavior where possible, keep changes small, and require user confirmation before optimization loops that edit skills.
 
 ## 10. Approval And Safety
 
